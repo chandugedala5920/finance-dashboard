@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+
+  /* Light theme */
+  --surface: 0 0% 98%;
+  --surface-secondary: 220 14% 96%;
+  --surface-tertiary: 220 13% 91%;
+  --border: 220 13% 86%;
+  --border-subtle: 220 13% 92%;
+  --text: 222 47% 11%;
+  --text-secondary: 215 25% 35%;
+  --text-muted: 215 20% 55%;
+  --accent: 245 75% 60%;
+  --accent-secondary: 270 70% 65%;
+  --accent-muted: 245 75% 60% / 0.1;
+  --income: 158 64% 40%;
+  --expense: 0 72% 51%;
+  --shadow: 222 47% 11%;
+}
+
+.dark {
+  --surface: 224 32% 9%;
+  --surface-secondary: 224 28% 13%;
+  --surface-tertiary: 224 24% 18%;
+  --border: 224 20% 24%;
+  --border-subtle: 224 22% 20%;
+  --text: 213 31% 91%;
+  --text-secondary: 215 20% 65%;
+  --text-muted: 215 15% 48%;
+  --accent: 248 80% 70%;
+  --accent-secondary: 275 75% 72%;
+  --accent-muted: 248 80% 70% / 0.12;
+  --income: 158 64% 52%;
+  --expense: 0 72% 62%;
+  --shadow: 224 32% 4%;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: hsl(var(--surface));
+  color: hsl(var(--text));
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--text-muted)); }
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid hsl(var(--accent));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@layer components {
+  .card {
+    @apply bg-[hsl(var(--surface-secondary))] border border-[hsl(var(--border-subtle))] rounded-2xl;
+    box-shadow: 0 1px 3px hsl(var(--shadow) / 0.06), 0 4px 16px hsl(var(--shadow) / 0.04);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .card:hover {
+    box-shadow: 0 2px 8px hsl(var(--shadow) / 0.1), 0 8px 32px hsl(var(--shadow) / 0.08);
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-medium text-sm transition-all duration-200 cursor-pointer;
+  }
+  .btn-primary {
+    @apply btn bg-[hsl(var(--accent))] text-white hover:opacity-90 active:scale-95;
+  }
+  .btn-secondary {
+    @apply btn bg-[hsl(var(--surface-tertiary))] text-[hsl(var(--text))] hover:bg-[hsl(var(--border))] active:scale-95;
+  }
+  .btn-ghost {
+    @apply btn hover:bg-[hsl(var(--surface-tertiary))] text-[hsl(var(--text-secondary))];
+  }
+  .btn-danger {
+    @apply btn bg-red-500/10 text-red-500 hover:bg-red-500/20 active:scale-95;
+  }
+
+  .input {
+    @apply w-full px-3 py-2 rounded-xl text-sm bg-[hsl(var(--surface))] border border-[hsl(var(--border))] text-[hsl(var(--text))] placeholder:text-[hsl(var(--text-muted))] focus:border-[hsl(var(--accent))] focus:ring-2 focus:ring-[hsl(var(--accent)/0.15)] outline-none transition-all;
+  }
+
+  .label {
+    @apply block text-xs font-medium text-[hsl(var(--text-secondary))] mb-1.5;
+  }
+
+  .badge-income {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400;
+  }
+  .badge-expense {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-red-500/10 text-red-600 dark:text-red-400;
+  }
+}
